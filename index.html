@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MENGHITUNG NILAI YUDISIUM</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(to bottom, #ffd6f2, #d6b3ff);
+        font-family: "Courier New", Courier, monospace;
+      }
+
+      h2 {
+        margin-bottom: 10px;
+        color: #4a2b6f;
+        font-weight: bold;
+      }
+
+      label {
+        font-size: 16px;
+        color: #4a2b6f;
+      }
+
+      input[type="number"] {
+        padding: 8px;
+        width: 200px;
+        border-radius: 8px;
+        border: 2px solid #caa2ff;
+        margin-top: 5px;
+      }
+
+      button {
+        background-color: #f8c5ff;
+        border: 3px solid #e49bff;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+        font-family: "Courier New", Courier, monospace;
+      }
+
+      button:hover {
+        background-color: #ffd9ff;
+      }
+
+      h3 {
+        color: #4a2b6f;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.45);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        backdrop-filter: blur(6px);
+      }
+
+      .credit {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #4a2b6f;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>MENGHITUNG NILAI YUDISIUM</h2>
+      <hr />
+      <br />
+
+      <!-- Input Nilai Teori -->
+      <label for="nilaiTeori">Nilai Teori:</label> <br />
+      <input type="number" id="nilaiTeori" /> <br />
+      <br />
+
+      <!-- Input Nilai Praktek -->
+      <label for="nilaiPraktek">Nilai Praktek:</label> <br />
+      <input type="number" id="nilaiPraktek" /> <br />
+      <br />
+
+      <!-- Tombol Hitung -->
+      <button type="button" onclick="hitungYudisium()">Hitung Yudisium</button>
+      <br /><br />
+      <button type="button" onclick="location.reload()">Hitung Lagi</button>
+
+      <!-- Hasil Akhir -->
+      <h3 id="nilaiYudisium"></h3>
+      <h3 id="grade"></h3>
+      <h3 id="keterangan"></h3>
+
+      <p class="credit">Sukma Amalia Sari 3SIA2</p>
+    </div>
+
+    <script>
+      function hitungYudisium() {
+        // ambil nilai dari input
+        let NT = document.getElementById("nilaiTeori").value;
+        let NP = document.getElementById("nilaiPraktek").value;
+
+        // ubah ke nilai
+        NT = parseFloat(NT);
+        NP = parseFloat(NP);
+
+        // rumus yudisium
+        let yudisium = (2 * NP + NT) / 3;
+
+        // tampilkan nilai yudisium dengan 2 angka dibelakang koma
+        document.getElementById("nilaiYudisium").innerHTML = yudisium.toFixed(2);
+
+        // tentukan grade dan keterangan
+        let grade = "";
+        let keterangan = "";
+
+        if (yudisium >= 80) {
+          grade = "A";
+          keterangan = "Sangat Memuaskan";
+        } else if (yudisium >= 70) {
+          grade = "B";
+          keterangan = "Memuaskan";
+        } else if (yudisium >= 60) {
+          grade = "C";
+          keterangan = "Cukup Memuaskan";
+        } else if (yudisium >= 50) {
+          grade = "D";
+          keterangan = "Kurang Memuaskan";
+        } else {
+          grade = "E";
+          keterangan = "Gagal";
+        }
+
+        // tampilkan grade dan keterangan
+        document.getElementById("grade").innerHTML = grade;
+        document.getElementById("keterangan").innerHTML = keterangan;
+      }
+    </script>
+  </body>
+</html>
